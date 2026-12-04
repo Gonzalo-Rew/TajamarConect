@@ -1,0 +1,15 @@
+{
+  "name": "tajamar-connect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TajamarConnect monorepo — Spec-Driven Development (.NET 9 + SQL Server + React/TypeScript)",
+  "scripts": {
+    "spec:lint": "npx --yes @redocly/cli lint specs/openapi/api.yaml",
+    "codegen:back": "cd backend && dotnet tool restore && dotnet tool run nswag -- run nswag.json",
+    "codegen:front": "npm --prefix frontend run codegen",
+    "codegen": "npm run codegen:back && npm run codegen:front",
+    "build:back": "dotnet build backend/TajamarConnect.sln --no-restore",
+    "build:front": "npm --prefix frontend run typecheck && npm --prefix frontend run build",
+    "verify": "npm run spec:lint && npm run codegen && dotnet restore backend/TajamarConnect.sln && npm run build:back && npm run build:front"
+  }
+}

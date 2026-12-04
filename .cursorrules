@@ -1,0 +1,15 @@
+# Reglas obligatorias para Cursor — TajamarConnect (Spec-Driven Development)
+# Fuente de verdad completa: AGENTS.md en la raíz del repositorio.
+
+1. SIEMPRE lee `AGENTS.md`, `specs/openapi/api.yaml`, `specs/domain/entities.md` y la ficha correspondiente en `specs/features/` antes de proponer o escribir código.
+2. NUNCA inventes endpoints, rutas, parámetros, DTOs, tablas SQL ni reglas de negocio que no estén definidos en `/specs`. Si falta algo, detente y propón actualizar `/specs` en una rama `spec/<nombre-feature>`.
+3. NUNCA edites archivos generados manualmente:
+   - `backend/src/TajamarConnect.Api/Generated/**`
+   - `frontend/src/api/generated/**`
+   Siempre regenera con `npm run codegen` tras cambios en `specs/openapi/api.yaml`.
+4. Respeta el flujo Git (`dev` -> `main`):
+   - Todas las ramas (`spec/*`, `feat/back-*`, `feat/front-*`, `fix/*`, `chore/*`) salen de `dev` y hacen PR a `dev`.
+   - `main` solo recibe PRs desde `dev`.
+5. Backend (.NET 9 + EF Core SQL Server): usa exclusivamente los DTOs e interfaces generados por NSwag.
+6. Frontend (React + Vite + TypeScript estricto): prohíbe `any`, `@ts-ignore` y llamadas `fetch` manuales; usa exclusivamente el cliente generado por Orval en `frontend/src/api/generated/`.
+7. Antes de finalizar, verifica con `npm run verify` (OpenAPI lint, codegen, `dotnet build`, `typecheck` y build frontend).
