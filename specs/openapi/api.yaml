@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: TajamarConnect API
+  version: 0.1.0
+  description: >-
+    Contrato OpenAPI oficial de TajamarConnect. Es la fuente única de verdad
+    para la generación automática de DTOs/contratos en .NET (NSwag) y del
+    cliente HTTP tipado en TypeScript (Orval).
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: /
+    description: Servidor actual de la API (proxy local /api en desarrollo)
+paths: {}
+components:
+  schemas: {}
